@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Systems — Interactive Exam Study Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0f14;
+            --surface: #13161e;
+            --surface2: #1a1e29;
+            --border: rgba(255, 255, 255, 0.07);
+            --border2: rgba(255, 255, 255, 0.13);
+            --text: #e8eaf0;
+            --muted: #7a8099;
+            --accent: #4f8ef7;
+            --accent2: #7c5cfc;
+            --green: #2dd4a0;
+            --amber: #f5a623;
+            --coral: #f06a6a;
+            --teal: #3ecfcf;
+            --pink: #e879a0;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            --card-hover-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        body.light {
+            --bg: #f5f6fa;
+            --surface: #ffffff;
+            --surface2: #f0f1f5;
+            --border: rgba(0, 0, 0, 0.06);
+            --border2: rgba(0, 0, 0, 0.12);
+            --text: #1a1d26;
+            --muted: #555b6e;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            --card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 15, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            overflow-x: auto;
+            transition: background 0.3s;
+        }
+        body.light nav {
+            background: rgba(245, 246, 250, 0.92);
+        }
+        .nav-brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--accent);
+            white-space: nowrap;
+            padding: 1rem 1rem 1rem 0;
+            border-right: 1px solid var(--border);
+            margin-right: 1rem;
+            letter-spacing: 0.02em;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+        }
+        .nav-tab {
+            padding: 1rem 1rem;
+            font-size: 13px;
+            color: var(--muted);
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .nav-tab:hover {
+            color: var(--text);
+        }
+        .nav-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        .nav-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-search {
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            width: 180px;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .nav-search::placeholder {
+            color: var(--muted);
+        }
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--border2);
+            color: var(--muted);
+            font-size: 16px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            background: var(--surface2);
+        }
+        .theme-btn:hover {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero {
+            text-align: center;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .hero-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: rgba(79, 142, 247, 0.1);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(79, 142, 247, 0.25);
+        }
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+        .hero p {
+            color: var(--muted);
+            max-width: 480px;
+            margin: 0 auto 1.5rem;
+            font-size: 15px;
+        }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        .topic-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.1rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .topic-card:hover {
+            border-color: var(--border2);
+            background: var(--surface2);
+            transform: translateY(-2px);
+            box-shadow: var(--card-hover-shadow);
+        }
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .topic-card:hover::before {
+            opacity: 1;
+        }
+        .tc-1::before {
+            background: var(--accent);
+        }
+        .tc-2::before {
+            background: var(--green);
+        }
+        .tc-3::before {
+            background: var(--amber);
+        }
+        .tc-4::before {
+            background: var(--coral);
+        }
+        .tc-5::before {
+            background: var(--teal);
+        }
+        .tc-6::before {
+            background: var(--pink);
+        }
+        .tc-7::before {
+            background: var(--accent2);
+        }
+        .tc-num {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+        .tc-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .check-wrap input {
+            accent-color: var(--accent);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .check-wrap label {
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .sh-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .section-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .section-header .back-btn {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 5px 12px;
+            border: 1px solid var(--border2);
+            border-radius: 20px;
+            transition: all 0.2s;
+            background: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .section-header .back-btn:hover {
+            color: var(--text);
+            border-color: var(--border2);
+            background: var(--surface2);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            transition: background 0.3s;
+        }
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .card p {
+            color: #a0a8bf;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+        body.light .card p {
+            color: #555b6e;
+        }
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+        .chip {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin: 2px;
+        }
+        .chip-blue {
+            background: rgba(79, 142, 247, 0.12);
+            color: #7ab0ff;
+            border: 1px solid rgba(79, 142, 247, 0.2);
+        }
+        .chip-green {
+            background: rgba(45, 212, 160, 0.1);
+            color: #2dd4a0;
+            border: 1px solid rgba(45, 212, 160, 0.2);
+        }
+        .chip-amber {
+            background: rgba(245, 166, 35, 0.1);
+            color: #f5a623;
+            border: 1px solid rgba(245, 166, 35, 0.2);
+        }
+        .chip-coral {
+            background: rgba(240, 106, 106, 0.1);
+            color: #f08080;
+            border: 1px solid rgba(240, 106, 106, 0.2);
+        }
+        .chip-purple {
+            background: rgba(124, 92, 252, 0.1);
+            color: #a88fff;
+            border: 1px solid rgba(124, 92, 252, 0.2);
+        }
+        .chip-teal {
+            background: rgba(62, 207, 207, 0.1);
+            color: #3ecfcf;
+            border: 1px solid rgba(62, 207, 207, 0.2);
+        }
+        .chip-pink {
+            background: rgba(232, 121, 160, 0.1);
+            color: #e879a0;
+            border: 1px solid rgba(232, 121, 160, 0.2);
+        }
+        .note {
+            background: rgba(79, 142, 247, 0.06);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            font-size: 13px;
+            color: #8aaddb;
+            line-height: 1.6;
+            margin: 0.75rem 0;
+        }
+        .warn {
+            background: rgba(245, 166, 35, 0.06);
+            border-left: 3px solid var(--amber);
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            font-size: 13px;
+            color: #c9913b;
+            line-height: 1.6;
+            margin: 0.75rem 0;
+        }
+        .tbl-wrap {
+            overflow-x: auto;
+            margin: 0.75rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th {
+            background: var(--surface2);
+            color: var(--text);
+            padding: 8px 12px;
+            border: 1px solid var(--border2);
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            color: #a0a8bf;
+        }
+        body.light td {
+            color: #555b6e;
+        }
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .pk {
+            color: #7ab0ff;
+            font-weight: 500;
+            text-decoration: underline;
+        }
+        .fk {
+            color: #f08080;
+            font-weight: 500;
+        }
+        td.good {
+            background: rgba(45, 212, 160, 0.08);
+            color: #2dd4a0;
+        }
+        td.bad {
+            background: rgba(240, 106, 106, 0.08);
+            color: #f08080;
+        }
+        .quiz-q {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+        .quiz-q .q-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+        .quiz-options {
+            display: grid;
+            gap: 8px;
+        }
+        .opt-btn {
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--muted);
+            font-size: 13.5px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .opt-btn:hover:not(:disabled) {
+            border-color: rgba(79, 142, 247, 0.4);
+            color: var(--text);
+        }
+        .opt-btn.correct {
+            background: rgba(45, 212, 160, 0.1);
+            border-color: #2dd4a0;
+            color: #2dd4a0;
+        }
+        .opt-btn.wrong {
+            background: rgba(240, 106, 106, 0.1);
+            border-color: #f06a6a;
+            color: #f06a6a;
+        }
+        .feedback {
+            font-size: 13px;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.ok {
+            background: rgba(45, 212, 160, 0.08);
+            color: #2dd4a0;
+        }
+        .feedback.no {
+            background: rgba(240, 106, 106, 0.08);
+            color: #f08080;
+        }
+        .hier {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            margin: 1rem 0;
+        }
+        .h-box {
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            padding: 8px 24px;
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 500;
+            text-align: center;
+            min-width: 200px;
+        }
+        .h-line {
+            width: 1px;
+            height: 20px;
+            background: var(--border2);
+        }
+        .h-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .h-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .anomaly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 1rem 0;
+        }
+        .anomaly-card {
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .a-ins {
+            background: rgba(245, 166, 35, 0.06);
+            border: 1px solid rgba(245, 166, 35, 0.2);
+        }
+        .a-upd {
+            background: rgba(240, 106, 106, 0.06);
+            border: 1px solid rgba(240, 106, 106, 0.2);
+        }
+        .a-del {
+            background: rgba(232, 121, 160, 0.06);
+            border: 1px solid rgba(232, 121, 160, 0.2);
+        }
+        .a-ins .a-title {
+            color: var(--amber);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-family: 'Syne', sans-serif;
+        }
+        .a-upd .a-title {
+            color: var(--coral);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-family: 'Syne', sans-serif;
+        }
+        .a-del .a-title {
+            color: var(--pink);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-family: 'Syne', sans-serif;
+        }
+        .anomaly-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .nf-step {
+            margin-bottom: 12px;
+        }
+        .nf-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            border-radius: 10px 10px 0 0;
+            padding: 10px 14px;
+            font-family: 'Syne', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .nf-head .nf-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .nf-body {
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .nf-step.collapsed .nf-body {
+            display: none;
+        }
+        .sec-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 1.25rem 0 0.6rem;
+        }
+        .er-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 3px;
+            font-family: 'Syne', sans-serif;
+        }
+        .er-entity {
+            border: 2px solid #7ab0ff;
+            color: #7ab0ff;
+            border-radius: 4px;
+            background: rgba(79, 142, 247, 0.06);
+        }
+        .er-weak {
+            border: 4px double #7ab0ff;
+            color: #7ab0ff;
+            border-radius: 4px;
+            background: rgba(79, 142, 247, 0.06);
+        }
+        .er-attr {
+            border-radius: 50%;
+            border: 2px solid var(--amber);
+            color: var(--amber);
+            background: rgba(245, 166, 35, 0.06);
+        }
+        .er-key {
+            text-decoration: underline;
+        }
+        .er-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        ul.list {
+            margin: 0.5rem 0 0.75rem 1.2rem;
+        }
+        ul.list li {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+        ul.list li span {
+            color: var(--text);
+            font-weight: 500;
+        }
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .qp-bar {
+            flex: 1;
+            height: 3px;
+            background: var(--surface2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .qp-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.4s;
+        }
+        .qp-label {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .score-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: 12px;
+        }
+        .score-box .score-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .score-box p {
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+        .score-box button {
+            margin-top: 1rem;
+            padding: 8px 20px;
+            background: rgba(79, 142, 247, 0.1);
+            border: 1px solid rgba(79, 142, 247, 0.3);
+            color: var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .score-box button:hover {
+            background: rgba(79, 142, 247, 0.2);
+        }
+        .flashcard-container {
+            perspective: 1000px;
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+        .flashcard {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            font-family: 'Syne', sans-serif;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: var(--surface2);
+            color: var(--accent);
+        }
+        .flashcard-front {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .flashcard-back {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .flashcard-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .flashcard-nav button {
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+        }
+        .flashcard-nav button:hover {
+            background: var(--surface);
+            border-color: var(--accent);
+        }
+        .highlight {
+            background: rgba(245, 166, 35, 0.3);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .progress-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 12px;
+            color: var(--muted);
+            box-shadow: var(--shadow);
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="dark">
+
+    <nav>
+        <div class="nav-brand">DB EXAM GUIDE</div>
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showPage('home')">Home</div>
+            <div class="nav-tab" onclick="showPage('p1')">Levels</div>
+            <div class="nav-tab" onclick="showPage('p2')">Keys</div>
+            <div class="nav-tab" onclick="showPage('p3')">ER</div>
+            <div class="nav-tab" onclick="showPage('p4')">EER</div>
+            <div class="nav-tab" onclick="showPage('p5')">Anomalies</div>
+            <div class="nav-tab" onclick="showPage('p6')">Norm.</div>
+            <div class="nav-tab" onclick="showPage('p7')">Relational</div>
+            <div class="nav-tab" onclick="showPage('p8')">ER Map</div>
+            <div class="nav-tab" onclick="showPage('p9')">EER Map</div>
+            <div class="nav-tab" onclick="showPage('p10')">Security</div>
+            <div class="nav-tab" onclick="showPage('quiz')">Quiz</div>
+            <div class="nav-tab" onclick="showPage('flashcards')">Flashcards</div>
+        </div>
+        <div class="nav-actions">
+            <input type="text" class="nav-search" placeholder="Search topics..." oninput="searchGlobal(this.value)" id="globalSearch">
+            <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌓</button>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <div class="page active" id="page-home">
+            <div class="hero">
+                <div class="hero-tag">Database Systems — Midterm</div>
+                <h1>Interactive Exam Study Guide</h1>
+                <p>Search, track progress, flip through flashcards, and take the quiz. All topics with detailed examples and solutions.</p>
+            </div>
+            <div class="topic-grid" id="topicGrid"></div>
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="back-btn" onclick="resetProgress()">Reset All Progress</button>
+            </div>
+        </div>
+
+        <!-- PAGE 1: LEVELS OF DBMS & DATA INDEPENDENCE -->
+        <div class="page" id="page-p1">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--accent)"></div>
+                <h2>Levels of DBMS & Data Independence</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="dot" style="background:var(--accent)"></span>Three-Schema Architecture</div>
+                <p>The DBMS is divided into 3 levels to separate how users see data from how it is physically stored. This architecture provides data independence and abstraction.</p>
+                <div class="hier" style="margin-top:1rem">
+                    <div class="h-box" style="border-color:rgba(79,142,247,0.5);color:#7ab0ff;background:rgba(79,142,247,0.07)">
+                        External Level (View Level)<br><span style="font-size:11px;font-weight:400;color:var(--muted)">What each user sees — different views for different users</span>
+                    </div>
+                    <div class="h-line"></div>
+                    <div style="font-size:11px;color:var(--muted);padding:3px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)">Logical Data Independence</div>
+                    <div class="h-line"></div>
+                    <div class="h-box" style="border-color:rgba(45,212,160,0.4);color:var(--green);background:rgba(45,212,160,0.07)">
+                        Conceptual Level (Logical Level)<br><span style="font-size:11px;font-weight:400;color:var(--muted)">All entities, attributes, relationships — hidden from users</span>
+                    </div>
+                    <div class="h-line"></div>
+                    <div style="font-size:11px;color:var(--muted);padding:3px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)">Physical Data Independence</div>
+                    <div class="h-line"></div>
+                    <div class="h-box" style="border-color:rgba(245,166,35,0.4);color:var(--amber);background:rgba(245,166,35,0.07)">
+                        Internal Level (Physical Level)<br><span style="font-size:11px;font-weight:400;color:var(--muted)">File organization, indexes, storage paths</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="dot" style="background:var(--green)"></span>External Level (View Level)</div>
+                <p>Represents individual user or application views. Different users can see different subsets/perspectives of the same database. It's the highest level of abstraction.</p>
+                <p><strong>Example:</strong> An HR manager sees employee salary; a student portal shows only grades and courses. Same DB, different views.</p>
+                <p><strong>Solution purpose:</strong> Hides irrelevant data from users, provides security by limiting what each user can see.</p>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="dot" style="background:var(--teal)"></span>Conceptual Level (Logical Level)</div>
+                <p>Describes the overall logical structure of the entire database — all entities, attributes, relationships, and constraints. Defined by the DBA. Hidden from users.</p>
+                <p><strong>Example:</strong> <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:12px">STUDENT(ID, Name, DOB, GPA)</code> — the logical table definition.</p>
+                <p><strong>Solution purpose:</strong> Provides a unified view of all data in the database, independent of how it's stored or displayed.</p>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="dot" style="background:var(--amber)"></span>Internal Level (Physical Level)</div>
+                <p>The physical storage layer — how data is stored on disk, what indexes exist, and how files are organized. Closest to the hardware. Deals with data compression, encryption, and access paths.</p>
+                <p><strong>Example:</strong> B-tree index on StudentID, data stored in pages of 4KB, hash-based partitioning.</p>
+                <p><strong>Solution purpose:</strong> Optimizes performance by managing physical storage without affecting logical design.</p>
+            </div>
+            <div class="sec-lbl">Data Independence Types</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+                <div class="card" style="border-left:3px solid var(--accent2);border-radius:0 12px 12px 0">
+                    <div class="card-title"><span class="dot" style="background:var(--accent2)"></span>Logical Data Independence</div>
+                    <p>Ability to change the <strong>conceptual schema</strong> without affecting external schemas or application programs.</p>
+                    <p><strong>Example:</strong> Adding a new column <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:12px">Phone</code> to STUDENT table should not break existing student-portal queries.</p>
+                    <div class="warn">Harder to achieve — applications are tightly coupled to logical structure.</div>
+                </div>
+                <div class="card" style="border-left:3px solid var(--green);border-radius:0 12px 12px 0">
+                    <div class="card-title"><span class="dot" style="background:var(--green)"></span>Physical Data Independence</div>
+                    <p>Ability to change the <strong>internal/physical schema</strong> without affecting the conceptual schema.</p>
+                    <p><strong>Example:</strong> Changing an index type from B-tree to Hash should not require rewriting SQL queries.</p>
+                    <div class="note">Easier to achieve — most DBMS implementations already provide this.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: KEYS -->
+        <div class="page" id="page-p2">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--green)"></div>
+                <h2>All Key Types with Examples & Solutions</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Reference Table — EMPLOYEE</div>
+                <div class="tbl-wrap">
+                    <table>
+                        <tr><th>EmpID</th><th>NIC</th><th>Email</th><th>Dept</th><th>Name</th></tr>
+                        <tr><td>E01</td><td>42001-111</td><td>ali@co.com</td><td>HR</td><td>Ali</td></tr>
+                        <tr><td>E02</td><td>42001-222</td><td>sara@co.com</td><td>HR</td><td>Sara</td></tr>
+                        <tr><td>E03</td><td>42001-333</td><td>omar@co.com</td><td>IT</td><td>Omar</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+                <div class="card">
+                    <div class="card-title"><span class="chip chip-purple">Super Key</span></div>
+                    <p>Any set of attributes that can <strong>uniquely identify</strong> a tuple. Can include extra (redundant) attributes.</p>
+                    <div class="note">Examples: {EmpID}, {Email}, {NIC}, {EmpID, Name}, {EmpID, Dept}, {NIC, Email} — all are super keys.</div>
+                    <p><strong>Non-example:</strong> {Dept} is NOT a super key — HR appears twice.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="chip chip-teal">Candidate Key</span></div>
+                    <p>A <strong>minimal</strong> super key — removing any attribute breaks uniqueness. Every candidate key can be a primary key.</p>
+                    <div class="note">From the table: {EmpID}, {NIC}, {Email} — all three are candidate keys.</div>
+                    <p>{EmpID, NIC} is a super key but NOT a candidate key (removing EmpID still leaves NIC which is unique).</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="chip chip-blue">Primary Key</span></div>
+                    <p>The <strong>one candidate key chosen</strong> to identify tuples. Cannot be NULL. Shown underlined in schemas.</p>
+                    <div class="note">We choose <span class="pk">EmpID</span> as the primary key — short, numeric, stable.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="chip chip-amber">Alternate Key</span></div>
+                    <p>Every candidate key that was <strong>NOT chosen</strong> as the primary key. Often enforced as UNIQUE in SQL.</p>
+                    <div class="note">Here: NIC and Email become alternate keys.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="chip chip-coral">Unique Key</span></div>
+                    <p>Enforces uniqueness like a PK, but <strong>allows one NULL</strong> value. Alternate keys are usually implemented as UNIQUE constraints.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="chip chip-pink">Composite Key</span></div>
+                    <p>A key made of <strong>two or more attributes</strong> combined to uniquely identify a tuple.</p>
+                    <div class="note">Example: In ENROLLMENT(StudentID, CourseID, Grade), the PK is (StudentID, CourseID) — neither column alone is unique.</div>
+                </div>
+            </div>
+            <div class="sec-lbl">Key Hierarchy</div>
+            <div class="card">
+                <div class="hier">
+                    <div class="h-box" style="border-color:rgba(124,92,252,0.4);color:var(--accent2)">All Super Keys (largest set)</div>
+                    <div class="h-line"></div>
+                    <div class="h-box" style="border-color:rgba(62,207,207,0.4);color:var(--teal)">Candidate Keys (minimal super keys)</div>
+                    <div class="h-line"></div>
+                    <div class="h-row">
+                        <div class="h-col"><div class="h-box" style="border-color:rgba(79,142,247,0.4);color:var(--accent)">Primary Key (chosen one)</div></div>
+                        <div class="h-col"><div class="h-box" style="border-color:rgba(245,166,35,0.4);color:var(--amber)">Alternate Keys (the rest)</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sec-lbl">Practice: Identify Keys</div>
+            <div class="card">
+                <p>Given: ORDER(OrderID, TrackingNo, CustomerEmail, Product, Qty)</p>
+                <p style="margin-top:6px">OrderID is unique. TrackingNo is unique. CustomerEmail is NOT unique (one customer can make many orders).</p>
+                <div style="margin-top:10px"><span class="chip chip-purple">Super keys:</span> {OrderID}, {TrackingNo}, {OrderID, TrackingNo}, {OrderID, Product}, ...</div>
+                <div style="margin-top:6px"><span class="chip chip-teal">Candidate keys:</span> {OrderID}, {TrackingNo}</div>
+                <div style="margin-top:6px"><span class="chip chip-blue">Primary key:</span> {OrderID} (chosen)</div>
+                <div style="margin-top:6px"><span class="chip chip-amber">Alternate key:</span> {TrackingNo}</div>
+                <div class="note">Solution approach: First find all unique attribute sets → then find minimal ones (candidate keys) → pick one as PK → rest are alternate.</div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: ER MODELS -->
+        <div class="page" id="page-p3">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--amber)"></div>
+                <h2>ER Models for a Scenario</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Scenario: University Database</div>
+                <p>A university has departments, instructors, students, and courses. Design the ER model.</p>
+            </div>
+            <div class="sec-lbl">ER Notation Legend</div>
+            <div class="card">
+                <div class="er-legend">
+                    <span class="er-box er-entity">ENTITY</span>
+                    <span class="er-box er-weak">WEAK ENTITY</span>
+                    <span class="er-box er-attr er-key">Key Attr</span>
+                    <span class="er-box er-attr">Attribute</span>
+                </div>
+                <ul class="list">
+                    <li><span>Rectangle</span> = Entity type</li>
+                    <li><span>Double Rectangle</span> = Weak entity (depends on another)</li>
+                    <li><span>Ellipse with underline</span> = Key attribute</li>
+                    <li><span>Ellipse</span> = Regular attribute</li>
+                    <li><span>Double Ellipse</span> = Multivalued attribute</li>
+                    <li><span>Dashed Ellipse</span> = Derived attribute</li>
+                    <li><span>Diamond</span> = Relationship type</li>
+                    <li><span>Double line</span> = Total participation</li>
+                    <li><span>Single line</span> = Partial participation</li>
+                </ul>
+            </div>
+            <div class="sec-lbl">Entities and Attributes</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                <div class="card"><div class="card-title" style="color:#7ab0ff">DEPARTMENT</div><p><span class="pk">DeptID</span>, DeptName, Location</p></div>
+                <div class="card"><div class="card-title" style="color:#7ab0ff">INSTRUCTOR</div><p><span class="pk">EmpID</span>, Name, Salary</p></div>
+                <div class="card"><div class="card-title" style="color:#7ab0ff">STUDENT</div><p><span class="pk">StudentID</span>, Name, DOB, Email</p></div>
+                <div class="card"><div class="card-title" style="color:#7ab0ff">COURSE</div><p><span class="pk">CourseID</span>, Title, Credits</p></div>
+            </div>
+            <div class="sec-lbl">Relationships Table</div>
+            <div class="tbl-wrap">
+                <table>
+                    <tr><th>Relationship</th><th>Entities</th><th>Cardinality</th><th>Participation</th><th>Attributes</th></tr>
+                    <tr><td>MANAGES</td><td>INSTRUCTOR – DEPARTMENT</td><td><span class="chip chip-amber">1:1</span></td><td>Partial – Total</td><td>StartDate</td></tr>
+                    <tr><td>WORKS_IN</td><td>INSTRUCTOR – DEPARTMENT</td><td><span class="chip chip-amber">N:1</span></td><td>Total – Total</td><td>—</td></tr>
+                    <tr><td>TEACHES</td><td>INSTRUCTOR – COURSE</td><td><span class="chip chip-amber">1:N</span></td><td>Partial – Total</td><td>—</td></tr>
+                    <tr><td>ENROLLS</td><td>STUDENT – COURSE</td><td><span class="chip chip-coral">M:N</span></td><td>Total – Total</td><td>Grade, EnrollDate</td></tr>
+                    <tr><td>BELONGS_TO</td><td>COURSE – DEPARTMENT</td><td><span class="chip chip-amber">N:1</span></td><td>Total – Total</td><td>—</td></tr>
+                </table>
+            </div>
+            <div class="sec-lbl">Cardinality Rules — Quick Reference</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                <div class="card"><div class="card-title"><span class="chip chip-green">1:1</span></div><p>One entity relates to at most one other. Example: One employee manages one department.</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-amber">1:N</span></div><p>One entity relates to many. Example: One department has many employees.</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-coral">M:N</span></div><p>Many relate to many. Example: Students enroll in many courses; courses have many students.</p></div>
+            </div>
+            <div class="note" style="margin-top:1rem">For M:N relationships like ENROLLS, the relationship attributes (Grade, EnrollDate) go on the diamond or its ellipses — not on either entity.</div>
+        </div>
+
+        <!-- PAGE 4: EER MODELS -->
+        <div class="page" id="page-p4">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--coral)"></div>
+                <h2>EER Models — Specialization & Generalization</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Scenario: Company Employee Hierarchy</div>
+                <p>A company has employees. Employees can be managers, engineers, or technicians. Each subtype has additional specific attributes.</p>
+            </div>
+            <div class="sec-lbl">EER Diagram — Employee Specialization</div>
+            <div class="card">
+                <div class="hier">
+                    <div class="h-box" style="border-color:rgba(79,142,247,0.5);color:#7ab0ff;background:rgba(79,142,247,0.07)">EMPLOYEE (Superclass)<br><span style="font-size:11px;font-weight:400;color:var(--muted)">EmpID, Name, Salary, DOB</span></div>
+                    <div class="h-line"></div>
+                    <div style="display:flex;gap:8px;align-items:center"><div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)">d</div><span style="font-size:11px;color:var(--muted)">disjoint, total specialization</span></div>
+                    <div class="h-line"></div>
+                    <div class="h-row">
+                        <div class="h-col"><div class="h-box" style="border-color:rgba(240,106,106,0.4);color:var(--coral);background:rgba(240,106,106,0.06)">MANAGER<br><span style="font-size:11px;font-weight:400;color:var(--muted)">Bonus, DeptManaged</span></div></div>
+                        <div class="h-col"><div class="h-box" style="border-color:rgba(45,212,160,0.4);color:var(--green);background:rgba(45,212,160,0.06)">ENGINEER<br><span style="font-size:11px;font-weight:400;color:var(--muted)">Specialization</span></div></div>
+                        <div class="h-col"><div class="h-box" style="border-color:rgba(62,207,207,0.4);color:var(--teal);background:rgba(62,207,207,0.06)">TECHNICIAN<br><span style="font-size:11px;font-weight:400;color:var(--muted)">TechGrade</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:1rem">
+                <div class="card"><div class="card-title"><span class="chip chip-teal">Specialization</span></div><p><strong>Top-down process.</strong> Start with general superclass (EMPLOYEE) and define subclasses based on distinguishing characteristics (job type). Each subclass inherits all superclass attributes + adds its own.</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-amber">Generalization</span></div><p><strong>Bottom-up process.</strong> Start with specific entity types (MANAGER, ENGINEER), identify common attributes, and create superclass (EMPLOYEE).</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-coral">Disjoint (d)</span></div><p>An employee can be in <strong>only ONE</strong> subclass at a time. Either Manager OR Engineer — not both.</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-purple">Overlapping (o)</span></div><p>An employee can belong to <strong>multiple subclasses</strong> simultaneously.</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-green">Total specialization</span></div><p><strong>Every</strong> superclass entity MUST belong to at least one subclass. Shown with double line to circle.</p></div>
+                <div class="card"><div class="card-title"><span class="chip chip-blue">Partial specialization</span></div><p>A superclass entity <strong>may not</strong> belong to any subclass. Shown with single line.</p></div>
+            </div>
+            <div class="sec-lbl">Exam Summary Table</div>
+            <div class="tbl-wrap">
+                <table>
+                    <tr><th>Concept</th><th>Direction</th><th>Notation</th><th>Example</th></tr>
+                    <tr><td>Specialization</td><td>Top-down</td><td>Arrow pointing DOWN</td><td>EMPLOYEE → MANAGER, ENGINEER</td></tr>
+                    <tr><td>Generalization</td><td>Bottom-up</td><td>Arrow pointing UP</td><td>MANAGER, ENGINEER → EMPLOYEE</td></tr>
+                    <tr><td>Disjoint</td><td>—</td><td>Circle with "d"</td><td>Can only be one type</td></tr>
+                    <tr><td>Overlapping</td><td>—</td><td>Circle with "o"</td><td>Can be multiple types</td></tr>
+                    <tr><td>Total</td><td>—</td><td>Double line</td><td>Must belong to a subclass</td></tr>
+                    <tr><td>Partial</td><td>—</td><td>Single line</td><td>May not belong to any subclass</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAGE 5: ANOMALIES -->
+        <div class="page" id="page-p5">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--teal)"></div>
+                <h2>Anomalies — Insertion, Update, Deletion</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title">What is an Anomaly?</div>
+                <p>An anomaly is a problem that occurs in a poorly designed (unnormalized) table when you try to insert, update, or delete data. Anomalies arise because multiple unrelated things are stored in one table.</p>
+            </div>
+            <div class="sec-lbl">The Problematic Table (Bad Design)</div>
+            <div class="card">
+                <p style="margin-bottom:10px">This single table stores both EMPLOYEE and DEPARTMENT data together — a design mistake:</p>
+                <div class="tbl-wrap">
+                    <table>
+                        <tr><th>EmpID</th><th>EmpName</th><th>DeptID</th><th>DeptName</th><th>DeptLocation</th></tr>
+                        <tr><td>E01</td><td>Ali</td><td>D01</td><td>HR</td><td>Karachi</td></tr>
+                        <tr><td>E02</td><td>Sara</td><td>D01</td><td>HR</td><td>Karachi</td></tr>
+                        <tr><td>E03</td><td>Omar</td><td>D02</td><td>IT</td><td>Lahore</td></tr>
+                    </table>
+                </div>
+                <div class="warn" style="margin-top:10px">Problem: DeptName "HR" and location "Karachi" are repeated for every HR employee. This causes all three types of anomalies.</div>
+            </div>
+            <div class="sec-lbl">The Three Anomaly Types</div>
+            <div class="anomaly-grid">
+                <div class="anomaly-card a-ins">
+                    <div class="a-title">Insertion Anomaly</div>
+                    <p>You cannot add a new department (e.g., Finance) unless at least one employee works in it. Department data has no place without an employee row.</p>
+                    <p style="margin-top:8px"><strong>Try it:</strong> INSERT Finance dept with no employees → which EmpID do you put? NULL violates PK!</p>
+                </div>
+                <div class="anomaly-card a-upd">
+                    <div class="a-title">Update Anomaly</div>
+                    <p>If HR moves from Karachi to Islamabad, you must update EVERY row where DeptID = D01. Miss even one row → data inconsistency.</p>
+                    <p style="margin-top:8px"><strong>With 1000 HR employees:</strong> 1000 rows must be updated simultaneously.</p>
+                </div>
+                <div class="anomaly-card a-del">
+                    <div class="a-title">Deletion Anomaly</div>
+                    <p>If Omar (E03) is the only IT employee and we delete his record, we lose ALL information about the IT department — DeptName, DeptLocation disappear too.</p>
+                    <p style="margin-top:8px"><strong>Unintended data loss:</strong> deleting one employee deletes a whole department's existence.</p>
+                </div>
+            </div>
+            <div class="note" style="margin-top:1rem"><strong>Root cause:</strong> Storing facts about two different things (employees AND departments) in one table. The fix is decomposing into separate tables — the goal of normalization.</div>
+            <div class="sec-lbl">Visual Summary</div>
+            <div class="tbl-wrap">
+                <table>
+                    <tr><th>Anomaly</th><th>When it occurs</th><th>Problem</th></tr>
+                    <tr><td><span class="chip chip-amber">Insertion</span></td><td>Adding a new row</td><td>Can't insert partial data without required FK</td></tr>
+                    <tr><td><span class="chip chip-coral">Update</span></td><td>Changing a value</td><td>Must change same value in many rows — risk of inconsistency</td></tr>
+                    <tr><td><span class="chip chip-pink">Deletion</span></td><td>Removing a row</td><td>Unintentionally loses information about another entity</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAGE 6: NORMALIZATION -->
+        <div class="page" id="page-p6">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--pink)"></div>
+                <h2>Normalization — Fixing the Bad Table</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title">What is Normalization?</div>
+                <p>Normalization is the process of organizing a database to reduce redundancy and eliminate anomalies. It uses a series of rules called Normal Forms (1NF, 2NF, 3NF).</p>
+            </div>
+            <div class="sec-lbl">Step-by-Step Normal Forms</div>
+            <div class="nf-step">
+                <div class="nf-head" style="border-color:rgba(240,106,106,0.3)"><div class="nf-num" style="background:rgba(240,106,106,0.1);color:var(--coral)">0</div><span>Unnormalized (Bad) Table</span><span class="chip chip-coral" style="margin-left:auto">Problems present</span></div>
+                <div class="nf-body">
+                    <div class="tbl-wrap"><table><tr><th>EmpID</th><th>EmpName</th><th>DeptID</th><th>DeptName</th><th>DeptLocation</th><th>Skills</th></tr><tr><td>E01</td><td>Ali</td><td>D01</td><td>HR</td><td>Karachi</td><td class="bad">Excel, Word</td></tr><tr><td>E02</td><td>Sara</td><td>D01</td><td class="bad">HR</td><td class="bad">Karachi</td><td class="bad">Java</td></tr></table></div>
+                    <p style="margin-top:8px;font-size:13px;color:var(--coral)">Problems: Multivalued Skills column, department data repeated for every employee.</p>
+                </div>
+            </div>
+            <div class="nf-step">
+                <div class="nf-head" style="border-color:rgba(245,166,35,0.3)"><div class="nf-num" style="background:rgba(245,166,35,0.1);color:var(--amber)">1</div><span>1NF — First Normal Form</span><span class="chip chip-amber" style="margin-left:auto">Remove multivalued</span></div>
+                <div class="nf-body">
+                    <p><strong>Rule:</strong> All attributes must be <strong>atomic</strong> (single value per cell). No multivalued or repeating groups.</p>
+                    <p style="margin-top:6px"><strong>Fix:</strong> Move Skills to separate table or split into multiple rows.</p>
+                    <div class="tbl-wrap" style="margin-top:8px"><table><tr><th>EmpID (PK)</th><th>Skill (PK)</th></tr><tr><td>E01</td><td class="good">Excel</td></tr><tr><td>E01</td><td class="good">Word</td></tr><tr><td>E02</td><td class="good">Java</td></tr></table></div>
+                    <p style="color:var(--green);margin-top:8px;font-size:12.5px">✓ Each cell now has exactly one atomic value.</p>
+                </div>
+            </div>
+            <div class="nf-step">
+                <div class="nf-head" style="border-color:rgba(62,207,207,0.3)"><div class="nf-num" style="background:rgba(62,207,207,0.1);color:var(--teal)">2</div><span>2NF — Second Normal Form</span><span class="chip chip-teal" style="margin-left:auto">Remove partial dependency</span></div>
+                <div class="nf-body">
+                    <p><strong>Rule:</strong> Must be in 1NF. Every non-key attribute must depend on the <strong>whole</strong> primary key (not just part). Applies when PK is composite.</p>
+                    <p style="margin-top:6px"><strong>Example:</strong> ENROLLMENT(StudentID, CourseID, CourseName, Grade). PK = (StudentID, CourseID). CourseName depends only on CourseID — partial dependency.</p>
+                    <p style="margin-top:6px"><strong>Fix:</strong></p>
+                    <div class="tbl-wrap" style="margin-top:8px"><table><tr><th>ENROLLMENT</th><th>COURSE</th></tr><tr><td><span class="pk">StudentID, CourseID</span>, Grade</td><td><span class="pk">CourseID</span>, CourseName, Credits</td></tr></table></div>
+                    <p style="color:var(--green);margin-top:8px;font-size:12.5px">✓ CourseName now lives in its own table where CourseID is the PK.</p>
+                </div>
+            </div>
+            <div class="nf-step">
+                <div class="nf-head" style="border-color:rgba(45,212,160,0.3)"><div class="nf-num" style="background:rgba(45,212,160,0.1);color:var(--green)">3</div><span>3NF — Third Normal Form</span><span class="chip chip-green" style="margin-left:auto">Remove transitive dependency</span></div>
+                <div class="nf-body">
+                    <p><strong>Rule:</strong> Must be in 2NF. No <strong>transitive dependency</strong> — non-key attributes must depend ONLY on the PK, not on other non-key attributes.</p>
+                    <p style="margin-top:6px"><strong>Transitive dependency:</strong> EmpID → DeptID → DeptName → DeptLocation. Violation!</p>
+                    <p style="margin-top:10px"><strong>Fix — Split into two tables:</strong></p>
+                    <div class="tbl-wrap" style="margin-top:8px"><table><tr><th colspan="3" style="background:rgba(79,142,247,0.1);color:#7ab0ff">EMPLOYEE table</th></tr><tr><th>EmpID (PK)</th><th>EmpName</th><th>DeptID (FK)</th></tr><tr><td class="pk">E01</td><td>Ali</td><td class="fk">D01</td></tr><tr><td class="pk">E02</td><td>Sara</td><td class="fk">D01</td></tr><tr><td class="pk">E03</td><td>Omar</td><td class="fk">D02</td></tr></table></div>
+                    <div class="tbl-wrap" style="margin-top:8px"><table><tr><th colspan="3" style="background:rgba(45,212,160,0.1);color:var(--green)">DEPARTMENT table</th></tr><tr><th>DeptID (PK)</th><th>DeptName</th><th>DeptLocation</th></tr><tr><td class="pk">D01</td><td class="good">HR</td><td class="good">Karachi</td></tr><tr><td class="pk">D02</td><td class="good">IT</td><td class="good">Lahore</td></tr></table></div>
+                    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><span class="chip chip-green">✓ Insertion fixed</span><span class="chip chip-green">✓ Update fixed</span><span class="chip chip-green">✓ Deletion fixed</span></div>
+                    <p style="margin-top:8px;font-size:13px;color:var(--muted)">Now: (1) You can add Finance dept without employees. (2) Updating HR location changes only 1 row. (3) Deleting all IT employees does not delete IT department.</p>
+                </div>
+            </div>
+            <div class="note"><strong>Formula:</strong> 1NF = atomic values → 2NF = no partial dependency → 3NF = no transitive dependency</div>
+        </div>
+
+        <!-- PAGE 7: RELATIONAL MODEL -->
+        <div class="page" id="page-p7">
+            <div class="section-header">
+                <div class="sh-dot" style="background:var(--accent2)"></div>
+                <h2>Relational Model — Concepts & Integrity Constraints</h2>
+                <button class="back-btn" onclick="showPage('home')">← Back</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Core Terminology</div>
+                <div class="tbl-wrap"><table><tr><th>Term</th><th>Definition</th><th>Example</th></tr><tr><td><strong>Relation</strong></td><td>A table with rows and columns</td><td>STUDENT table</td></tr><tr><td><strong>Tuple</strong></td><td>A single row</td><td>One student record</td></tr><tr><td><strong>Attribute</strong></td><td>A column</td><td>Name, ID, GPA</td></tr><tr><td><strong>Domain</strong></td><td>Set of allowed values</td><td>GPA: 0.0–4.0</td></tr><tr><td><strong>Degree</strong></td><td>Number of columns</td><td>4 cols → degree 4</td></tr><tr><td><strong>Cardinality</strong></td><td>Number of rows</td><td>100 students → cardinality 100</td></tr><tr><td><strong>Schema</strong></td><td>Structure/blueprint</td><td>STUDENT(ID, Name, DOB, GPA)</td></tr><tr><td><strong>Instance</strong></td><td>Actual data at a point in time</td><td>The current rows</td></tr></table></div>
+            </div>
+            <div class="sec-lbl">The Four Integrity Constraints</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+                <div class="card" style="border-left:3px solid var(--accent);border-radius:0 12px 12px 0"><div class="card-title"><span class="chip chip-blue">1. Domain Constraint</span></div><p>Every attribute value must be within its defined domain. Example: Age must be positive integer, Grade must be A/B/C/D/F.</p></div>
+                <div class="card" style="border-left:3px solid var(--green);border-radius:0 12px 12px 0"><div class="card-title"><span class="chip chip-green">2. Key Constraint</span></div><p>No two tuples can have the same primary key value. PK must be unique across all rows.</p></div>
+                <div class="card" style="border-left:3px solid var(--amber);border-radius:0 12px 12px 0"><div class="card-title"><span class="chip chip-amber">3. Entity Integrity</span></div><p>No PK attribute can be NULL. A PK must always have a value. Reason: NULL PK means "unknown identity."</p></div>
+                <div class="card" style="border-left:3px solid var(--coral);border-radius:0 12px 12px 0"><div class="card-title"><span class="chip chip-coral">4. Referential Integrity</span></div><p>A FK value in R1 must either match an existing PK in referenced relation R2, or be NULL. Example: EMPLOYEE.DeptID must match DEPARTMENT.DeptID or be NULL.</p></div>
+            </div>
+            <div class="sec-lbl">Relational Schema Notation</div>
+            <div class="card">
+                <p style="font-family:monospace;background:var(--surface2);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px;color:var(--green)">RELATION_NAME(<u>PrimaryKey</u>, attr1, attr2, <span style="color:var(--coral);text-decoration:underline">ForeignKey</span>)</p>
+                <p style="font-family:monospace;background:var(--surface2);padding:8px 12px;border-radius:6px;font-size:13px;color:#a0a8bf">EMPLOYEE(<span class="pk">EmpID</span>, Name, Salary, <span class="fk">DeptID</span>)<br>DEPARTMENT(<span class="pk">DeptID</span>, DeptName, Location)</p>
+            </div>
+        </div>
+
+        <!-- PAGE 8: ER MAPPING -->
+        <div class="page" id="page-p8">
+            <div class="section-header"><div class="sh-dot" style="background:var(--accent)"></div><h2>ER-to-Relational Mapping — All 7 Steps</h2><button class="back-btn" onclick="showPage('home')">← Back</button></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(79,142,247,0.3)"><div class="nf-num" style="background:rgba(79,142,247,0.15);color:var(--accent)">1</div><span>Map Regular (Strong) Entity Types</span><span class="chip chip-blue" style="margin-left:auto">One table per entity</span></div><div class="nf-body"><p>For each strong entity E, create relation R with all simple attributes. Choose key as PK. Skip multivalued attributes (Step 6).</p><p style="margin-top:6px"><strong>Example:</strong> EMPLOYEE(EmpID, Name, Salary) — EmpID becomes PK.</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(124,92,252,0.3)"><div class="nf-num" style="background:rgba(124,92,252,0.15);color:var(--accent2)">2</div><span>Map Weak Entity Types</span><span class="chip chip-purple" style="margin-left:auto">Include owner PK</span></div><div class="nf-body"><p>Include all attributes of W + owner PK as FK. PK = (Owner PK + Partial Key of W).</p><p style="margin-top:6px"><strong>Example:</strong> DEPENDENT(<span class="pk">EmpSSN, DName</span>, BirthDate, Relation). EmpSSN FK → EMPLOYEE.</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(45,212,160,0.3)"><div class="nf-num" style="background:rgba(45,212,160,0.15);color:var(--green)">3</div><span>Map Binary 1:1 Relationships</span><span class="chip chip-green" style="margin-left:auto">FK approach</span></div><div class="nf-body"><p><strong>Approach A:</strong> Add PK of one entity as FK in the other (prefer total participation side).</p><p><strong>Example:</strong> DEPARTMENT manages EMPLOYEE (1:1). DEPARTMENT has total participation → DEPARTMENT(<span class="pk">DeptID</span>, DeptName, <span class="fk">ManagerID</span>).</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(245,166,35,0.3)"><div class="nf-num" style="background:rgba(245,166,35,0.15);color:var(--amber)">4</div><span>Map Binary 1:N Relationships</span><span class="chip chip-amber" style="margin-left:auto">FK on N-side</span></div><div class="nf-body"><p>Add PK of 1-side as FK in N-side table. Relationship attributes go to N-side.</p><p><strong>Example:</strong> DEPARTMENT (1) has EMPLOYEES (N) → EMPLOYEE(<span class="pk">EmpID</span>, Name, <span class="fk">DeptID</span>).</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(240,106,106,0.3)"><div class="nf-num" style="background:rgba(240,106,106,0.15);color:var(--coral)">5</div><span>Map Binary M:N Relationships</span><span class="chip chip-coral" style="margin-left:auto">New junction table</span></div><div class="nf-body"><p>Create new relation with PKs of both entities as FKs + relationship attributes. PK = combination of both FKs.</p><p><strong>Example:</strong> ENROLLMENT(<span class="pk">StudentID, CourseID</span>, Grade, EnrollDate).</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(62,207,207,0.3)"><div class="nf-num" style="background:rgba(62,207,207,0.15);color:var(--teal)">6</div><span>Map Multivalued Attributes</span><span class="chip chip-teal" style="margin-left:auto">Separate table</span></div><div class="nf-body"><p>Create new relation R with multivalued attribute + entity PK as FK. PK = (Entity PK + Attribute).</p><p><strong>Example:</strong> EMP_PHONES(<span class="pk">EmpID, Phone</span>) where EmpID → EMPLOYEE.</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(232,121,160,0.3)"><div class="nf-num" style="background:rgba(232,121,160,0.15);color:var(--pink)">7</div><span>Map N-ary Relationships</span><span class="chip chip-pink" style="margin-left:auto">New relation</span></div><div class="nf-body"><p>Create new relation with PKs of all participating entities as FKs + relationship attributes. PK = all FKs combined.</p><p><strong>Example:</strong> SUPPLY(<span class="pk">SuppID, PartID, ProjID</span>, Quantity).</p></div></div>
+            <div class="sec-lbl">Quick Summary Table</div>
+            <div class="tbl-wrap"><table><tr><th>Step</th><th>What</th><th>Result</th></tr><tr><td>1</td><td>Strong entity</td><td>New table, PK = key attribute</td></tr><tr><td>2</td><td>Weak entity</td><td>New table, PK = owner PK + partial key</td></tr><tr><td>3</td><td>1:1</td><td>FK in one table</td></tr><tr><td>4</td><td>1:N</td><td>FK in N-side table</td></tr><tr><td>5</td><td>M:N</td><td>New junction table</td></tr><tr><td>6</td><td>Multivalued attr</td><td>New table, PK = entity PK + attr</td></tr><tr><td>7</td><td>N-ary</td><td>New table, PK = all PKs</td></tr></table></div>
+        </div>
+
+        <!-- PAGE 9: EER MAPPING -->
+        <div class="page" id="page-p9">
+            <div class="section-header"><div class="sh-dot" style="background:var(--green)"></div><h2>EER-to-Relational Mapping</h2><button class="back-btn" onclick="showPage('home')">← Back</button></div>
+            <div class="card"><div class="card-title">The Problem</div><p>EER has superclass/subclass hierarchies. Relational model has no inheritance. Three options to convert:</p></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(79,142,247,0.3)"><div class="nf-num" style="background:rgba(79,142,247,0.15);color:var(--accent)">A</div><span>Option A — Superclass + Separate Subclass Tables</span><span class="chip chip-blue" style="margin-left:auto">Best for disjoint, total</span></div><div class="nf-body"><p>One table for superclass (with PK), one per subclass. Each subclass includes superclass PK as FK + own attributes.</p><p style="margin-top:6px">EMPLOYEE(<span class="pk">EmpID</span>, Name, Salary) | MANAGER(<span class="pk fk">EmpID</span>, Bonus) | ENGINEER(<span class="pk fk">EmpID</span>, Spec).</p><p style="color:var(--green);margin-top:6px">✓ No NULLs ✓ Clean ✓ JOIN needed for full record.</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(245,166,35,0.3)"><div class="nf-num" style="background:rgba(245,166,35,0.15);color:var(--amber)">B</div><span>Option B — Single Table with Type Column</span><span class="chip chip-amber" style="margin-left:auto">Best for overlapping</span></div><div class="nf-body"><p>One table with all attributes + type discriminator. Subclass-specific attributes are NULL for non-applicable rows.</p><p style="margin-top:6px">EMPLOYEE(<span class="pk">EmpID</span>, Name, EmpType, Bonus, Spec, TechGrade). EmpType = 'Manager'/'Engineer'/'Tech'.</p><p style="color:var(--amber);margin-top:6px">⚠ Many NULLs ✓ Simple ✓ Good for overlapping.</p></div></div>
+            <div class="nf-step"><div class="nf-head" style="border-color:rgba(240,106,106,0.3)"><div class="nf-num" style="background:rgba(240,106,106,0.15);color:var(--coral)">C</div><span>Option C — Subclass Tables Only</span><span class="chip chip-coral" style="margin-left:auto">Total, disjoint only</span></div><div class="nf-body"><p>One table per subclass, each containing ALL superclass attributes repeated + own.</p><p style="margin-top:6px">MANAGER(EmpID, Name, Salary, Bonus) | ENGINEER(EmpID, Name, Salary, Spec).</p><p style="color:var(--coral);margin-top:6px">⚠ Attribute redundancy ⚠ Only works for total, disjoint.</p></div></div>
+        </div>
+
+        <!-- PAGE 10: SECURITY -->
+        <div class="page" id="page-p10">
+            <div class="section-header"><div class="sh-dot" style="background:var(--amber)"></div><h2>Database Security</h2><button class="back-btn" onclick="showPage('home')">← Back</button></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+                <div class="card" style="border-top:2px solid var(--accent);border-radius:12px"><div class="card-title" style="color:var(--accent)">Authentication</div><p><strong>Question:</strong> "Who are you?" — Verifying identity.</p><p>Methods: Password, biometrics, digital certificates, MFA.</p></div>
+                <div class="card" style="border-top:2px solid var(--green);border-radius:12px"><div class="card-title" style="color:var(--green)">Authorization</div><p><strong>Question:</strong> "What can you do?" — Access rights.</p><p>Privileges: SELECT, INSERT, UPDATE, DELETE, ALL PRIVILEGES.</p></div>
+                <div class="card" style="border-top:2px solid var(--amber);border-radius:12px"><div class="card-title" style="color:var(--amber)">Auditing</div><p><strong>Question:</strong> "What did you do?" — Activity logging.</p><p>Records logins, data access, modifications, schema changes.</p></div>
+            </div>
+            <div class="card" style="margin-top:1rem">
+                <div class="card-title">SQL Security — GRANT and REVOKE</div>
+                <p style="font-family:monospace;background:var(--surface2);padding:8px 12px;border-radius:6px;font-size:12.5px;color:var(--green)">GRANT SELECT, INSERT ON Students TO 'ali'@'localhost';<br>REVOKE DELETE ON Students FROM 'ali'@'localhost';</p>
+                <p>GRANT gives privileges; REVOKE removes them.</p>
+            </div>
+        </div>
+
+        <!-- FLASHCARDS PAGE -->
+        <div class="page" id="page-flashcards">
+            <div class="section-header"><div class="sh-dot" style="background:var(--teal)"></div><h2>Flashcards — 30 Key Terms</h2><button class="back-btn" onclick="showPage('home')">← Back</button></div>
+            <p style="color:var(--muted);text-align:center;margin-bottom:1rem;">Click card to flip. Use buttons to navigate.</p>
+            <div id="flashcardContainer"></div>
+        </div>
+
+        <!-- QUIZ PAGE -->
+        <div class="page" id="page-quiz">
+            <div class="section-header"><div class="sh-dot" style="background:var(--accent2)"></div><h2>Test Your Knowledge</h2><button class="back-btn" onclick="showPage('home')">← Back</button></div>
+            <div id="quizContainer"></div>
+        </div>
+
+    </main>
+
+    <div class="progress-float" id="progressFloat" style="display:none;"></div>
+
+    <script>
+        // ==================== THEME TOGGLE ====================
+        function toggleTheme() {
+            document.body.classList.toggle('light');
+            localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+        }
+        (function() {
+            if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+        })();
+
+        // ==================== NAVIGATION ====================
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            const page = document.getElementById('page-' + id);
+            if (page) page.classList.add('active');
+            const tabMap = { home: 0, p1: 1, p2: 2, p3: 3, p4: 4, p5: 5, p6: 6, p7: 7, p8: 8, p9: 9, p10: 10, quiz: 11,
+                flashcards: 12 };
+            const tabs = document.querySelectorAll('.nav-tab');
+            if (tabMap[id] !== undefined) tabs[tabMap[id]].classList.add('active');
+            window.scrollTo(0, 0);
+            if (id === 'quiz') initQuiz();
+            if (id === 'flashcards') initFlashcards();
+            if (id.startsWith('p') && id.length === 2) markTopicVisited(id);
+            updateProgressFloat();
+        }
+
+        // ==================== PROGRESS TRACKER ====================
+        function loadProgress() {
+            let saved = localStorage.getItem('db_progress');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        function saveProgress(prog) { localStorage.setItem('db_progress', JSON.stringify(prog)); }
+
+        function markTopicCompleted(key, completed) {
+            let prog = loadProgress();
+            prog[key] = completed;
+            saveProgress(prog);
+            renderHomeGrid();
+            updateProgressFloat();
+        }
+
+        function markTopicVisited(key) {
+            let prog = loadProgress();
+            if (prog[key] === undefined) { prog[key] = false;
+                saveProgress(prog);
+                renderHomeGrid(); }
+            updateProgressFloat();
+        }
+
+        function resetProgress() { localStorage.removeItem('db_progress');
+            renderHomeGrid();
+            updateProgressFloat(); }
+
+        function updateProgressFloat() {
+            const floatEl = document.getElementById('progressFloat');
+            let prog = loadProgress();
+            const total = 10;
+            let completed = Object.values(prog).filter(v => v === true).length;
+            floatEl.style.display = 'block';
+            floatEl.textContent = `Progress: ${completed}/${total} topics studied`;
+            if (completed === total) floatEl.textContent = '🎉 All topics completed!';
+        }
+
+        function renderHomeGrid() {
+            const grid = document.getElementById('topicGrid');
+            if (!grid) return;
+            let prog = loadProgress();
+            const topics = [
+                { id: 'p1', num: '01', title: 'Levels of DBMS & Data Independence', cls: 'tc-1' }, { id: 'p2',
+                    num: '02', title: 'All Key Types with Examples', cls: 'tc-2' }, { id: 'p3', num: '03',
+                    title: 'ER Models for a Scenario', cls: 'tc-3' }, { id: 'p4', num: '04',
+                    title: 'EER Models — Specialization & Generalization', cls: 'tc-4' }, { id: 'p5', num: '05',
+                    title: 'Anomalies — Insertion, Update, Deletion', cls: 'tc-5' }, { id: 'p6', num: '06',
+                    title: 'Normalization — Fixing Bad Tables', cls: 'tc-6' }, { id: 'p7', num: '07',
+                    title: 'Relational Model — Concepts & Integrity Constraints', cls: 'tc-7' }, { id: 'p8',
+                    num: '08', title: 'ER-to-Relational Mapping — All 7 Steps', cls: 'tc-1' }, { id: 'p9',
+                    num: '09', title: 'EER-to-Relational Mapping', cls: 'tc-2' }, { id: 'p10', num: '10',
+                    title: 'Database Security', cls: 'tc-3' }
+            ];
+            grid.innerHTML = topics.map(t => {
+                let checked = prog[t.id] === true ? 'checked' : '';
+                return `
+              <div class="topic-card ${t.cls}" onclick="showPage('${t.id}')">
+                <div class="tc-num">TOPIC ${t.num}</div>
+                <div class="tc-title">${t.title}</div>
+                <div class="check-wrap" onclick="event.stopPropagation();">
+                  <input type="checkbox" id="chk_${t.id}" ${checked} onchange="markTopicCompleted('${t.id}', this.checked)">
+                  <label for="chk_${t.id}">Mark as studied</label>
+                </div>
+              </div>`;
+            }).join('');
+            updateProgressFloat();
+        }
+
+        // ==================== GLOBAL SEARCH ====================
+        function searchGlobal(query) {
+            document.querySelectorAll('.highlight').forEach(el => {
+                const parent = el.parentNode;
+                parent.replaceChild(document.createTextNode(el.textContent), el);
+            });
+            query = query.toLowerCase().trim();
+            if (!query) return;
+            const activePage = document.querySelector('.page.active');
+            if (!activePage) return;
+            const walker = document.createTreeWalker(activePage, NodeFilter.SHOW_TEXT, null, false);
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+            textNodes.forEach(node => {
+                const text = node.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    const span = document.createElement('span');
+                    span.className = 'highlight';
+                    span.textContent = node.textContent;
+                    node.parentNode.replaceChild(span, node);
+                }
+            });
+        }
+
+        // ==================== FLASHCARDS ====================
+        const flashcardsData = [
+            { term: "Three-Schema Architecture", def: "External, Conceptual, Internal levels." }, { term: "Logical Data Independence",
+                def: "Change conceptual schema without affecting external schemas." }, { term: "Super Key",
+                def: "Any set of attributes that uniquely identifies a tuple." }, { term: "Candidate Key",
+                def: "Minimal super key (no redundant attributes)." }, { term: "Primary Key",
+                def: "Chosen candidate key, cannot be NULL." }, { term: "Foreign Key",
+                def: "References primary key of another table." }, { term: "Weak Entity",
+                def: "Entity dependent on owner; double rectangle in ER." }, { term: "M:N Relationship",
+                def: "Many-to-many; needs junction table." }, { term: "Specialization",
+                def: "Top-down: superclass to subclasses." }, { term: "Disjoint Constraint",
+                def: "Entity can belong to only one subclass (d in circle)." }, { term: "Insertion Anomaly",
+                def: "Can't add data due to missing related info." }, { term: "Update Anomaly",
+                def: "Changing one fact requires updating many rows." }, { term: "Deletion Anomaly",
+                def: "Deleting a row loses unintended information." }, { term: "1NF",
+                def: "All attributes atomic, no multivalued columns." }, { term: "2NF",
+                def: "No partial dependency on composite PK." }, { term: "3NF",
+                def: "No transitive dependency (non-key → non-key)." }, { term: "Entity Integrity",
+                def: "Primary key cannot be NULL." }, { term: "Referential Integrity",
+                def: "FK must match existing PK or be NULL." }, { term: "ER Mapping Step 5",
+                def: "M:N → new junction table with both PKs as FK." }, { term: "EER Option A",
+                def: "Superclass table + separate subclass tables." }, { term: "Authentication",
+                def: "Verifying identity (who are you?)." }, { term: "Authorization",
+                def: "Access rights (what can you do?)." }, { term: "Auditing",
+                def: "Logging activities for security monitoring." }, { term: "GRANT",
+                def: "SQL command to give privileges." }, { term: "Total Participation",
+                def: "Every entity must participate (double line in ER)." }, { term: "Cardinality",
+                def: "Number of tuples in a relation." }, { term: "Domain Constraint",
+                def: "Attribute values must be within allowed set." }, { term: "Composite Key",
+                def: "Key made of two or more attributes." }, { term: "Alternate Key",
+                def: "Candidate keys not chosen as primary key." }, { term: "Weak Entity PK",
+                def: "Owner's PK + partial key." }
+        ];
+        let currentCard = 0;
+
+        function initFlashcards() { currentCard = 0;
+            shuffleArray(flashcardsData);
+            renderFlashcard(); }
+
+        function renderFlashcard() {
+            const container = document.getElementById('flashcardContainer');
+            if (!container) return;
+            const card = flashcardsData[currentCard];
+            container.innerHTML = `
+            <div class="flashcard" id="flashcardEl" onclick="flipCard()">
+              <div class="flashcard-front">${card.term}</div>
+              <div class="flashcard-back">${card.def}</div>
+            </div>
+            <div class="flashcard-nav">
+              <button onclick="prevCard(event)">← Prev</button>
+              <span style="color:var(--muted);font-size:13px;">${currentCard+1}/${flashcardsData.length}</span>
+              <button onclick="nextCard(event)">Next →</button>
+            </div>`;
+            document.getElementById('flashcardEl').classList.remove('flipped');
+        }
+
+        function flipCard() { document.getElementById('flashcardEl').classList.toggle('flipped'); }
+
+        function prevCard(e) { e.stopPropagation();
+            currentCard = (currentCard - 1 + flashcardsData.length) % flashcardsData.length;
+            renderFlashcard(); }
+
+        function nextCard(e) { e.stopPropagation();
+            currentCard = (currentCard + 1) % flashcardsData.length;
+            renderFlashcard(); }
+
+        // ==================== QUIZ ====================
+        const allQuestions = [
+            { q: "Which level of the Three-Schema Architecture describes how data is physically stored on disk?",
+                opts: ["External level", "Conceptual level", "Internal level", "View level"], ans: 2,
+                exp: "Internal level (physical) deals with file organization, indexes, storage." }, { q: "What type of data independence allows adding a new column without breaking applications?",
+                opts: ["Physical", "Logical", "Schema", "View"], ans: 1,
+                exp: "Logical data independence — conceptual changes don't affect external schemas." }, { q: "In EMPLOYEE(EmpID, NIC, Email, Name, Dept), which is a candidate key?",
+                opts: ["{EmpID, NIC}", "{Dept}", "{NIC}", "{Name, Dept}"], ans: 2,
+                exp: "NIC uniquely identifies each employee and is minimal." }, { q: "What is an alternate key?",
+                opts: ["Any unique attribute", "A candidate key not chosen as PK", "A foreign key", "A composite key"],
+                ans: 1, exp: "Alternate keys are candidate keys not selected as PK." }, { q: "In an ER diagram, a double rectangle represents:",
+                opts: ["Strong entity", "Relationship type", "Weak entity", "Derived attribute"], ans: 2,
+                exp: "Double rectangle = weak entity." }, { q: "What cardinality for 'many students enroll in many courses'?",
+                opts: ["1:1", "1:N", "N:1", "M:N"], ans: 3, exp: "M:N requires a junction table." }, { q: "Circle with 'd' in EER represents:",
+                opts: ["Total participation", "Partial specialization", "Disjoint constraint", "Overlapping constraint"],
+                ans: 2, exp: "'d' = disjoint — only one subclass." }, { q: "Which anomaly: deleting an employee loses department data?",
+                opts: ["Insertion", "Update", "Deletion", "Redundancy"], ans: 2,
+                exp: "Deletion anomaly — unwanted loss of data." }, { q: "What does 3NF eliminate?",
+                opts: ["Multivalued attributes", "Partial dependencies", "Transitive dependencies", "Foreign keys"],
+                ans: 2, exp: "3NF removes transitive dependencies." }, { q: "A composite key is:",
+                opts: ["Any key with candidates", "Key made of 2+ attributes", "Key allowing NULL", "Same as FK"],
+                ans: 1, exp: "Composite key = multiple attributes together." }, { q: "Which constraint says PK can NEVER be NULL?",
+                opts: ["Domain", "Key", "Entity integrity", "Referential integrity"], ans: 2,
+                exp: "Entity integrity — PK not null." }, { q: "Referential integrity states that:",
+                opts: ["PK must be unique", "FK must match existing PK or be NULL", "No NULL attributes",
+                    "Table needs at least one tuple"
+                ], ans: 1, exp: "FK must reference existing PK or be null." }, { q: "How to handle M:N in ER mapping?",
+                opts: ["FK in one table", "Merge entities", "New junction table with both PKs", "FK in both tables"],
+                ans: 2, exp: "M:N → new table with combined PK." }, { q: "PK of weak entity's table is:",
+                opts: ["Just partial key", "Just owner PK", "Owner PK + partial key", "Auto-generated ID"], ans: 2,
+                exp: "Owner PK + partial key." }, { q: "Best EER mapping for overlapping subclasses?",
+                opts: ["Option A", "Option B (single table with type column)", "Option C", "None"], ans: 1,
+                exp: "Single table with discriminator works for overlapping." }, { q: "Purpose of database auditing:",
+                opts: ["Verify identity", "Grant access", "Log actions for monitoring", "Enforce integrity"], ans: 2,
+                exp: "Auditing = activity logging." }, { q: "In 2NF, what must be eliminated?",
+                opts: ["Transitive dependency", "Partial dependency", "Multivalued dependency", "Domain dependency"],
+                ans: 1, exp: "2NF removes partial dependencies." }, { q: "SQL command to give privileges:",
+                opts: ["ALLOW", "PERMIT", "GRANT", "ASSIGN"], ans: 2, exp: "GRANT gives privileges." }, { q: "Specialization in EER is:",
+                opts: ["Bottom-up", "Top-down: superclass to subclasses", "Merging", "Converting M:N to 1:N"],
+                ans: 1, exp: "Specialization = top-down." }, { q: "In 1:N mapping, where does FK go?",
+                opts: ["1-side", "N-side", "New table", "Both"], ans: 1, exp: "FK in N-side table." }, { q: "What does DBMS stand for?",
+                opts: ["Database Modeling System", "Database Management System", "Database Manipulation System",
+                    "Database Mapping System"
+                ], ans: 1, exp: "Database Management System." }, { q: "Which ER notation for derived attribute?",
+                opts: ["Dashed ellipse", "Double ellipse", "Rectangle", "Diamond"], ans: 0,
+                exp: "Dashed ellipse = derived." }, { q: "Atomic value means:",
+                opts: ["Single indivisible value", "Value that can be split", "NULL", "Composite key"], ans: 0,
+                exp: "Atomic = indivisible." }, { q: "Which normal form handles multivalued dependencies?",
+                opts: ["1NF", "2NF", "3NF", "4NF"], ans: 3,
+                exp: "4NF handles multivalued dependencies beyond BCNF." }, { q: "What is a domain in relational model?",
+                opts: ["Table name", "Set of allowed values", "Primary key", "Foreign key"], ans: 1,
+                exp: "Domain = permissible value set." }, { q: "Generalization is:",
+                opts: ["Top-down", "Bottom-up: combining entities into superclass", "Creating weak entities",
+                    "Mapping to relational"
+                ], ans: 1, exp: "Generalization = bottom-up." }, { q: "Which constraint prevents duplicate tuples?",
+                opts: ["Domain", "Key", "Entity", "Referential"], ans: 1,
+                exp: "Key constraint ensures uniqueness." }, { q: "Partial key:",
+                opts: ["Part of composite PK", "Key allowing NULL",
+                    "Uniquely identifies weak entity within its owner", "Foreign key"
+                ], ans: 2, exp: "Partial key + owner PK = weak entity PK." }, { q: "SQL command to remove privileges:",
+                opts: ["REMOVE", "DROP", "REVOKE", "DELETE"], ans: 2, exp: "REVOKE removes privileges." }, { q: "Total participation in ER is shown by:",
+                opts: ["Single line", "Double line", "Dashed line", "Dotted line"], ans: 1,
+                exp: "Double line = total participation (every entity must participate)." }
+        ];
+        let quizQuestions = [];
+        let answeredQuiz = [];
+
+        function initQuiz(mode = 'all') {
+            if (mode === 'incorrect' && answeredQuiz.length) {
+                const incorrectIdx = answeredQuiz.reduce((arr, val, i) => { if (val === false) arr.push(i); return arr; },
+                    []);
+                quizQuestions = incorrectIdx.map(i => allQuestions[i]);
+                if (quizQuestions.length === 0) { alert("No incorrect questions! Take full quiz.");
+                    quizQuestions = [...allQuestions]; }
+            } else { quizQuestions = [...allQuestions]; }
+            shuffleArray(quizQuestions);
+            answeredQuiz = new Array(quizQuestions.length).fill(null);
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const c = document.getElementById('quizContainer');
+            if (!c) return;
+            const score = answeredQuiz.filter(a => a === true).length;
+            const done = answeredQuiz.filter(a => a !== null).length;
+            let html =
+                `<div class="quiz-progress"><div class="qp-bar"><div class="qp-fill" style="width:${done/quizQuestions.length*100}%"></div></div><span class="qp-label">${done}/${quizQuestions.length} answered</span></div>`;
+            html += quizQuestions.map((q, i) => {
+                return `<div class="quiz-q">
+              <div class="q-text">${i+1}. ${q.q}</div>
+              <div class="quiz-options">${q.opts.map((o,j) => `
+                <button class="opt-btn ${answeredQuiz[i]===null?'':j===q.ans?'correct':j===answeredQuiz[i]?'wrong':''}"
+                  onclick="answerQuiz(${i},${j})" ${answeredQuiz[i]!==null?'disabled':''}>
+                  ${String.fromCharCode(65+j)}. ${o}
+                </button>`).join('')}</div>
+              <div class="feedback ${answeredQuiz[i]!==null?'show':''} ${answeredQuiz[i]===true?'ok':'no'}">
+                ${answeredQuiz[i]===true?'✓ Correct! ':'✗ Incorrect. '}${answeredQuiz[i]!==null?q.exp:''}
+              </div></div>`;
+            }).join('');
+            if (done === quizQuestions.length) {
+                html += `<div class="score-box"><div class="score-num">${score}/${quizQuestions.length}</div>
+              <p>${score>=quizQuestions.length*0.8?'Excellent!':score>=quizQuestions.length*0.6?'Good effort!':'Keep studying.'}</p>
+              <button onclick="initQuiz()">Retry Full Quiz</button>
+              ${answeredQuiz.includes(false)?'<button onclick="initQuiz(\'incorrect\')">Review Incorrect Only</button>':''}</div>`;
+            }
+            c.innerHTML = html;
+        }
+
+        function answerQuiz(qi, optIdx) {
+            if (answeredQuiz[qi] !== null) return;
+            answeredQuiz[qi] = optIdx === quizQuestions[qi].ans;
+            renderQuiz();
+            const els = document.querySelectorAll('.quiz-q');
+            if (els[qi]) els[qi].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i +
+                1));
+            [arr[i], arr[j]] = [arr[j], arr[i]]; } }
+
+        // ==================== COLLAPSIBLE NF STEPS ====================
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.nf-head')) { e.target.closest('.nf-step').classList.toggle('collapsed'); }
+        });
+
+        // ==================== INIT ====================
+        window.addEventListener('load', function() {
+            renderHomeGrid();
+            const quizPage = document.getElementById('page-quiz');
+            if (quizPage) { const div = document.createElement('div');
+                div.id = 'quizContainer';
+                quizPage.appendChild(div); }
+            const fcPage = document.getElementById('page-flashcards');
+            if (fcPage) { const div = document.createElement('div');
+                div.id = 'flashcardContainer';
+                fcPage.appendChild(div); }
+            initQuiz();
+            initFlashcards();
+            updateProgressFloat();
+        });
+    </script>
+</body>
+</html>
